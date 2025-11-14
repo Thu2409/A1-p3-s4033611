@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Object → Style Matcher</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>STYLE DISCOVERER</h1>
+            <p class="tagline">Uncover the aesthetic potential of everyday objects.</p>
+        </header>
+
+        <div class="upload-section" id="upload-section">
+            <div class="upload-box" id="upload-box">
+                <p>Drag & Drop your image here</p>
+                <p>or</p>
+                <input type="file" id="image-upload" accept="image/*" hidden>
+                <button class="upload-button" onclick="document.getElementById('image-upload').click()">Browse Files</button>
+            </div>
+            <div class="loading-indicator" id="loading-indicator" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing object...</p>
+            </div>
+        </div>
+
+        <div class="result-section hidden" id="result-section">
+            <div class="editorial-card">
+                <div class="card-image-container">
+                    <img id="uploaded-image-display" src="" alt="Uploaded Object" class="card-image">
+                    <canvas id="detection-canvas" class="detection-overlay"></canvas>
+                </div>
+                <div class="card-content">
+                    <h2 class="editorial-headline" id="editorial-headline"></h2>
+                    <p class="object-name-label">Detected Object:</p>
+                    <p class="object-name" id="object-name"></p>
+                    
+                    <div class="style-suggestion-container">
+                        <p class="style-label">Suggested Style:</p>
+                        <h3 class="suggested-style" id="suggested-style"></h3>
+                        <p class="style-description" id="style-description"></p>
+                    </div>
+
+                    <div class="color-palette-container">
+                        <p class="palette-label">Color Palette:</p>
+                        <div class="palette-swatches" id="palette-swatches">
+                            <!-- Color swatches will be dynamically inserted here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="save-button" id="save-button">Download Editorial Card</button>
+            <button class="reset-button" id="reset-button">Analyze Another Image</button>
+        </div>
+
+    </div>
+
+    <!-- TensorFlow.js and Coco-SSD Model -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+    <!-- html2canvas for saving the editorial card -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
